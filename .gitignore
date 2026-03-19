@@ -1,0 +1,15 @@
+# AeroPrompt Source Exclusions
+
+# Ignore all markdown files (as requested)
+*.md
+
+# Ignore marketing and reference folders
+aeroprompt-website/
+tabeconomist/
+
+# Ignore compiled packages
+*.zip
+
+# System artifacts
+.DS_Store
+Thumbs.db

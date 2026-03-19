@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroPrompt</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="marked.min.js"></script>
+</head>
+<body>
+    <!-- App Lock Auth Screen -->
+    <div id="auth-screen" class="hidden">
+        <h2>AeroPrompt Locked</h2>
+        <button id="auth-btn">Unlock</button>
+        <div id="pin-fallback" class="hidden">
+            <input type="password" id="pin-input" placeholder="Enter PIN">
+            <button id="pin-submit">Verify</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content">
+        <!-- Top Section: Group Management -->
+        <section class="top-section">
+            <button id="add-group-btn" class="primary-btn" style="padding: 6px 12px; font-size: 13px;">Add New Group</button>
+            <div id="new-group-form" class="hidden">
+                <input type="text" id="group-name-input" placeholder="Group Name">
+                <button id="save-group-btn" class="secondary-btn" style="padding: 6px 12px; font-size: 13px;">Save Group</button>
+            </div>
+        </section>
+
+        <!-- Middle Section: Prompt Creation -->
+        <section class="middle-section">
+            <input type="text" id="prompt-nickname-input" placeholder="Prompt Nickname (Optional)">
+            <textarea id="prompt-input" placeholder="Enter your prompt here..."></textarea>
+            <div class="row" style="display: flex; align-items: center;">
+                <select id="group-select">
+                    <!-- Groups populated dynamically -->
+                </select>
+                <button id="save-prompt-btn" class="action-btn" style="padding: 6px 12px; font-size: 13px; height: 35px;">Save</button>
+            </div>
+        </section>
+
+        <!-- Bottom Section: The Library -->
+        <section class="bottom-section" style="padding-top: 0; display: flex; flex-direction: column;">
+            <div class="sticky-header">
+                <h3 style="margin-top: 12px; margin-bottom: 8px;">Library</h3>
+                <div class="search-wrapper">
+                    <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="search-input" placeholder="Search prompts..." class="live-search">
+                    <button id="clear-search-btn" class="clear-icon hidden" title="Clear Search">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+                <div class="row" style="margin-bottom: 12px; display: flex; justify-content: flex-end; gap: 8px;">
+                    <button id="rearrange-btn" class="secondary-btn" style="font-size: 12px; padding: 4px 8px; display: flex; align-items: center; justify-content: center; gap: 4px; flex-grow: 1; min-height: 24px;" title="Rearrange Groups">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                        Rearrange Groups
+                    </button>
+                    <button id="rearrange-save-btn" class="secondary-btn hidden" style="font-size: 12px; padding: 4px 8px; display: flex; align-items: center; justify-content: center; gap: 4px; flex-grow: 1; background-color: var(--secondary-color); min-height: 24px;" title="Save Order">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        Save
+                    </button>
+                    <button id="rearrange-cancel-btn" class="secondary-btn hidden" style="font-size: 12px; padding: 4px 8px; display: flex; align-items: center; justify-content: center; gap: 4px; flex-grow: 1; background-color: #ef4444; min-height: 24px;" title="Cancel">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                        Cancel
+                    </button>
+                </div>
+            </div>
+            <div id="library-container">
+                <!-- Groups and their prompts will go here -->
+            </div>
+        </section>
+
+        <!-- Settings (For App Lock) -->
+        <section class="settings-section">
+            <label>
+                <input type="checkbox" id="app-lock-toggle"> Enable App Lock
+            </label>
+            <div id="pin-setup" class="hidden" style="margin-top: 8px;">
+                <input type="password" id="new-pin" placeholder="Set Numeric PIN" style="margin-bottom: 8px;">
+                <button id="save-pin-btn" class="action-btn">Save PIN</button>
+            </div>
+            
+            <hr style="margin: 16px 0; border: none; border-top: 1px solid var(--border-color);">
+            <h4 style="margin: 0 0 8px 0; font-size: 14px; color: var(--text-color);">Data Backup</h4>
+            <div class="row" style="margin-top: 8px;">
+                <button id="export-vault-btn" class="secondary-btn" style="flex-grow: 1; font-size: 12px; padding: 6px 10px;">Export Vault</button>
+                <button id="import-vault-btn" class="secondary-btn" style="flex-grow: 1; font-size: 12px; padding: 6px 10px;">Import Vault</button>
+                <input type="file" id="import-file-input" accept=".json" style="display: none;">
+            </div>
+        </section>
+    </div>
+
+    <script src="sidepanel.js"></script>
+</body>
+</html>
